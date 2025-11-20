@@ -1,0 +1,12 @@
+/oh_modules
+**/build
+/.hvigor
+.cxx
+/.clangd
+/.clang-format
+/.clang-tidy
+.preview
+.idea
+**/.test
+/.appanalyzer
+/.bitfun

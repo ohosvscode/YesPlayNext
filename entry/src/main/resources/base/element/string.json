@@ -1,0 +1,52 @@
+{
+  "string": [
+    {
+      "name": "module_desc",
+      "value": "module description"
+    },
+    {
+      "name": "EntryAbility_desc",
+      "value": "description"
+    },
+    {
+      "name": "EntryAbility_label",
+      "value": "YesPlayNext"
+    },
+    {
+      "name": "ypm_index_home",
+      "value": "Home"
+    },
+    {
+      "name": "ypm_index_discover",
+      "value": "Discover"
+    },
+    {
+      "name": "ypm_index_music",
+      "value": "Library"
+    },
+    {
+      "name": "ypm_search_placeholder",
+      "value": "Search"
+    },
+    {
+      "name": "ypm_home_personalized_playList",
+      "value": "Personalized PlayList"
+    },
+    {
+      "name": "ypm_home_for_you",
+      "value": "For You"
+    },
+    {
+      "name": "ypm_home_top_artists",
+      "value": "Top Artists"
+    },
+    {
+      "name": "ypm_home_new_albums",
+      "value": "New Albums"
+    },
+    {
+      "name": "ypm_home_ranking_list",
+      "value": "Ranking List"
+    }
+  ]
+}

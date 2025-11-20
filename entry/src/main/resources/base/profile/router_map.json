@@ -1,0 +1,14 @@
+{
+  "routerMap": [
+    {
+      "name": "YpmSearch",
+      "pageSourceFile": "src/main/ets/pages/YpmSearch/YpmSearch.ets",
+      "buildFunction": "YpmSearchBuilder"
+    },
+    {
+      "name": "YpmLogin",
+      "pageSourceFile": "src/main/ets/pages/YpmLogin/YpmLogin.ets",
+      "buildFunction": "YpmLoginBuilder"
+    }
+  ]
+}

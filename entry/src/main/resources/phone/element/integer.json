@@ -1,0 +1,24 @@
+{
+  "integer": [
+    {
+      "name": "ypm_index_tab_content_safe_padding_x",
+      "value": 17
+    },
+    {
+      "name": "ypm_index_tab_content_safe_padding_top",
+      "value": 0
+    },
+    {
+      "name": "ypm_home_child_title_font_size",
+      "value": 24
+    },
+    {
+      "name": "ypm_home_child_title_padding_top",
+      "value": 40
+    },
+    {
+      "name": "ypm_home_top_artist_avatar_width",
+      "value": 100
+    }
+  ]
+}

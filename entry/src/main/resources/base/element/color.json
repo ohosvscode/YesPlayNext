@@ -1,0 +1,16 @@
+{
+  "color": [
+    {
+      "name": "start_window_background",
+      "value": "#FFFFFF"
+    },
+    {
+      "name": "ypm_primary_color",
+      "value": "#335eea"
+    },
+    {
+      "name": "ypm_secondary_bg_for_transparent",
+      "value": "#d1d1d647"
+    }
+  ]
+}

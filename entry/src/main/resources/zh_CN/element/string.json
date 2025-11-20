@@ -1,0 +1,52 @@
+{
+  "string": [
+    {
+      "name": "module_desc",
+      "value": "YesPlayNext 模块描述"
+    },
+    {
+      "name": "EntryAbility_desc",
+      "value": "YesPlayNext 入口能力描述"
+    },
+    {
+      "name": "EntryAbility_label",
+      "value": "YesPlayNext"
+    },
+    {
+      "name": "ypm_index_home",
+      "value": "首页"
+    },
+    {
+      "name": "ypm_index_discover",
+      "value": "发现"
+    },
+    {
+      "name": "ypm_index_music",
+      "value": "音乐库"
+    },
+    {
+      "name": "ypm_search_placeholder",
+      "value": "搜索"
+    },
+    {
+      "name": "ypm_home_personalized_playList",
+      "value": "推荐歌单"
+    },
+    {
+      "name": "ypm_home_for_you",
+      "value": "For You"
+    },
+    {
+      "name": "ypm_home_top_artists",
+      "value": "推荐艺人"
+    },
+    {
+      "name": "ypm_home_new_albums",
+      "value": "新专速递"
+    },
+    {
+      "name": "ypm_home_ranking_list",
+      "value": "排行榜"
+    }
+  ]
+}

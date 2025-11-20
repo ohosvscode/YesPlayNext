@@ -1,0 +1,57 @@
+{
+  "app": {
+    "signingConfigs": [
+      {
+        "name": "default",
+        "type": "HarmonyOS",
+        "material": {
+          "certpath": "/Users/naily/.ohos/config/default_yesplaymusic_3I1mhkmCrplcmO4OZ8W8vX-gn3SYcOWo9KReKaoj614=.cer",
+          "keyAlias": "debugKey",
+          "keyPassword": "0000001BD459D7E21FA88735EEFA8080840BBCA9DDDE888FB81A0E49758EEA932125516C533C283BD9A2C9",
+          "profile": "/Users/naily/.ohos/config/default_yesplaymusic_3I1mhkmCrplcmO4OZ8W8vX-gn3SYcOWo9KReKaoj614=.p7b",
+          "signAlg": "SHA256withECDSA",
+          "storeFile": "/Users/naily/.ohos/config/default_yesplaymusic_3I1mhkmCrplcmO4OZ8W8vX-gn3SYcOWo9KReKaoj614=.p12",
+          "storePassword": "0000001B781F65944FC17C743C7D31F6001C045B432BEF1D6CB6B6EE3B37109253413DB7F0B1A1775D8E0D"
+        }
+      }
+    ],
+    "products": [
+      {
+        "name": "default",
+        "signingConfig": "default",
+        "buildOption": {
+          "strictMode": {
+            "noExternalImportByPath": true,
+            "useNormalizedOHMUrl": true,
+            "caseSensitiveCheck": true
+          }
+        },
+        "runtimeOS": "HarmonyOS",
+        "compatibleSdkVersion": "6.0.0(20)",
+        "targetSdkVersion": "6.0.0(20)"
+      }
+    ],
+    "buildModeSet": [
+      {
+        "name": "debug"
+      },
+      {
+        "name": "release"
+      }
+    ]
+  },
+  "modules": [
+    {
+      "name": "entry",
+      "srcPath": "./entry",
+      "targets": [
+        {
+          "name": "default",
+          "applyToProducts": [
+            "default"
+          ]
+        }
+      ]
+    }
+  ]
+}
