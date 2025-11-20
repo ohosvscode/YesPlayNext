@@ -36,7 +36,7 @@ struct YpmLogin {
     }.onReady(ctx => this.navPathStack = ctx.pathStack)
     .onShown(async () => {
       if (!await this.requestQrcodeKey()) return
-      const timer = setInterval(() => this.requestQrcodeCheck(), 1000)
+      const timer = setInterval(() => this.requestQrcodeCheck(), 3000)
       this.disposableRegistry.subscriptions.push(
         Disposable.from(() => clearInterval(timer))
       )
@@ -69,6 +69,7 @@ struct YpmLogin {
           this.disposableRegistry.dispose()
           break
         case 801:
+        case 802:
           break
         default:
           this.getUIContext().getPromptAction().showToast({ message: "无法获取当前二维码状态，接口错误，请退出此页面重试。" })

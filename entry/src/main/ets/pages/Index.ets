@@ -6,13 +6,30 @@ import { YpmDiscover } from './YpmDiscover/YpmDiscover'
 import { ObservedWindow } from '../common/ObservedWindow'
 import { deviceInfo } from '@kit.BasicServicesKit'
 import { ObservedCookie } from '../common/ObservedCookie'
+import { YpmMusic } from './YpmMusic/YpmMusic'
+import { LoginStatusSync } from './YpmHome/LoginStatusSync'
 
 @Entry
 @ComponentV2
 struct Index {
   @Local private navPathStack: NavPathStack = new NavPathStack()
   @Local private index: number = 0
-  @Local ypmService: YpmService = AppStorageV2.connect(YpmService, () => new YpmService())!
+  @Local private ypmService: YpmService = AppStorageV2.connect(YpmService, () => new YpmService())!
+  @Local private loginStatusSync: LoginStatusSync = new LoginStatusSync(this.ypmService)
+
+  @Computed
+  private get title() {
+    switch (this.index) {
+      case 0:
+        return $r('app.string.ypm_index_home')
+      case 1:
+        return $r('app.string.ypm_index_discover')
+      case 2:
+        return this.loginStatusSync.libraryNavigationTitle
+      default:
+        return ''
+    }
+  }
   
   build() {
     Navigation(this.navPathStack) {
@@ -32,15 +49,24 @@ struct Index {
           }.height("100%")
           .width("100%")
           TabContent() {
-            YpmDiscover().padding({
-              left: 25,
-              right: 25,
-              top: ObservedWindow.windowWidth < 1200 ? 0 : 70,
-              bottom: 20
-            })
+            Scroll() {
+              YpmDiscover().padding({
+                left: 25,
+                right: 25,
+                top: ObservedWindow.windowWidth < 1200 ? 0 : 70,
+                bottom: 20
+              })
+            }.edgeEffect(EdgeEffect.Spring)
           }
           TabContent() {
-            Text("Music")
+            Scroll() {
+              YpmMusic({ loginStatusSync: this.loginStatusSync }).padding({
+                left: 25,
+                right: 25,
+                top: ObservedWindow.windowWidth < 1200 ? 0 : 70,
+                bottom: 20
+              })
+            }.edgeEffect(EdgeEffect.Spring)
           }
         }.barHeight(0)
         .scrollable(this.index === 1 ? false : true)
@@ -81,7 +107,7 @@ struct Index {
     .hideTitleBar(ObservedWindow.windowWidth < 1200 || deviceInfo.deviceType === 'phone' ? false : true)
     .hideBackButton(true)
     .hideToolBar(ObservedWindow.windowWidth < 1200 || deviceInfo.deviceType === 'phone' ? false : true)
-    .title(this.index === 0 ? $r('app.string.ypm_index_home') : this.index === 1 ? $r('app.string.ypm_index_discover') : $r('app.string.ypm_index_music'))
+    .title(this.title)
     .menus([
       {
         value: '搜索',

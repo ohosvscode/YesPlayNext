@@ -1,15 +1,21 @@
-import axios, { AxiosResponse } from "@ohos/axios"
+import axios, { AxiosResponse, InternalAxiosRequestConfig } from "@ohos/axios"
 import { AsyncLogger } from "./LoggerDecorator"
+import { ObservedCookie } from "./ObservedCookie"
 
 const request = axios.create({
   baseURL: "https://server.xhhzs.cn"
+})
+
+request.interceptors.request.use((config: InternalAxiosRequestConfig) => {
+  config.headers.set("Cookie", ObservedCookie.getInstance()?.getCurrentCookie())
+  return config
 })
 
 export class YpmService {
   @AsyncLogger
   async requestPersonalized(params?: YpmService.Limitable): Promise<AxiosResponse> {
     return await request('/personalized', {
-      params
+      params,
     })
   }
 
@@ -61,8 +67,24 @@ export class YpmService {
   async requestLoginQrCheck(key: string) {
     return await request({
       url: '/login/qr/check',
-      params: { key }
+      params: { key, timestamp: new Date().getTime() },
     })
+  }
+
+  @AsyncLogger
+  async requestLoginStatus() {
+    const status: AxiosResponse = await request({
+      url: '/login/status',
+      params: { timestamp: new Date().getTime() }
+    })
+    if (status.data?.data?.profile === null) {
+      const observedCookie = ObservedCookie.getInstance()
+      if (!observedCookie) return status
+      const index = observedCookie.getCurrentCookieIndex()
+      if (!index) return status
+      await observedCookie.removeCookie(index)
+    }
+    return status
   }
 }
 

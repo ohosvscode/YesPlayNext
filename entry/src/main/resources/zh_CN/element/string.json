@@ -25,6 +25,10 @@
       "value": "音乐库"
     },
     {
+      "name": "ypm_index_music_with",
+      "value": "%1$s的音乐库"
+    },
+    {
       "name": "ypm_search_placeholder",
       "value": "搜索"
     },

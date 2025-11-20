@@ -25,6 +25,10 @@
       "value": "Library"
     },
     {
+      "name": "ypm_index_music_with",
+      "value": "%1$s's Library"
+    },
+    {
       "name": "ypm_search_placeholder",
       "value": "Search"
     },

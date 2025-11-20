@@ -10,7 +10,11 @@ export class ObservedCookie {
 
   private constructor(preference: preferences.Preferences) {
     this.preference = preference
+    const cookie = this.getCurrentCookie()
+    if (cookie) ObservedCookie.currentCookie = cookie
   }
+
+  @Trace static currentCookie: string = ""
 
   @SyncLogger
   static getInstance(preference?: preferences.Preferences): ObservedCookie | undefined {
@@ -72,34 +76,36 @@ export class ObservedCookie {
   }
 
   @AsyncLogger
-  async addCookie(value: string): Promise<ObservedCookie> {
+  async addCookie(value: string): Promise<boolean> {
     const cookies = this.getAllCookies()
     cookies.push(value)
     const preference = this.getPreference()
     await preference.put(ObservedCookie.cookieStorageName, JSON.stringify(cookies))
+    await this.switchCookie(cookies.length - 1)
     await preference.flush()
-    return this
+    return true
   }
 
   @AsyncLogger
-  async switchCookie(index: number): Promise<ObservedCookie> {
+  async switchCookie(index: number): Promise<boolean> {
     const cookies = this.getAllCookies()
     const currentIndex = this.getCurrentCookieIndex()
-    if (typeof index !== 'number') return this
-    if (currentIndex === index) return this
+    if (typeof index !== 'number') return false
+    if (currentIndex === index) return false
     const cookie = cookies[index]
-    if (typeof cookie !== 'string') return this
+    if (typeof cookie !== 'string') return false
     const preference = this.getPreference()
     await preference.put(ObservedCookie.currentCookieStorageName, index)
     await preference.flush()
-    return this
+    ObservedCookie.currentCookie = cookie
+    return true
   }
 
   @AsyncLogger
-  async removeCookie(index: number): Promise<ObservedCookie> {
-    if (typeof index !== 'number' || index < 0) return this
+  async removeCookie(index: number): Promise<boolean> {
+    if (typeof index !== 'number' || index < 0) return false
     const cookies = this.getAllCookies()
-    if (index >= cookies.length) return this
+    if (index >= cookies.length) return false
     const currentIndex = this.getCurrentCookieIndex()
     const preference = this.getPreference()
     cookies.splice(index, 1)
@@ -107,13 +113,13 @@ export class ObservedCookie {
     if (typeof currentIndex === 'number') {
       if (currentIndex === index) {
         cookies.length > 0 
-          ? await preference.put(ObservedCookie.currentCookieStorageName, 0)
+          ? await this.switchCookie(0)
           : await preference.delete(ObservedCookie.currentCookieStorageName)
       } else if (currentIndex > index) {
-        await preference.put(ObservedCookie.currentCookieStorageName, currentIndex - 1)
+        await this.switchCookie(currentIndex - 1)
       }
     }
     await preference.flush()
-    return this
+    return true
   }
 }
